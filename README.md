@@ -1,49 +1,53 @@
-# Previsão da Gravidade de Acidentes de Trânsito no Recife (2024)
+# Traffic Accident Severity Prediction in Recife (2024)
 
-Este projeto foi desenvolvido para a disciplina de Ciência de Dados e tem como objetivo construir um pipeline completo de ciência de dados para prever a gravidade de sinistros de trânsito na cidade do Recife utilizando o algoritmo **k-Nearest Neighbors (kNN)**.
+This project was developed as part of a Data Science course and aims to build a complete data science pipeline to predict the severity of traffic accidents in the city of Recife, Brazil, using the **k-Nearest Neighbors (kNN)** algorithm.
 
-## Sobre o Dataset
-* **Fonte:** Portal de Dados Abertos da Prefeitura do Recife (Registros oficiais da CTTU de 2024).
-* **Volume Inicial:** 5.315 observações e 37 atributos.
-* **Variável Alvo (Target):** `natureza`, indicando a gravidade da ocorrência entre as classes:
-  * **SEM VÍTIMA** (Classe amplamente majoritária)
-  * **COM VÍTIMA**
-  * **VÍTIMA FATAL** (Classe extremamente rara)
-
----
-
-## Ciclo de Entregas do Projeto
-
-### Entrega 1: Análise Exploratória e Diagnóstico (EDA)
-Foco no mapeamento e qualidade inicial dos dados brutos.
-* **Diagnóstico de Qualidade:** Identificação de 12 colunas 100% nulas (como limites de velocidade), problemas de formatação numérica (padrão brasileiro de vírgulas) e ruídos de digitação (datas no futuro).
-* **Insights Principais:** Constatação de um **desbalanceamento extremo** de classes e forte assimetria à direita em atributos de contagem (vítimas, motos). O envolvimento de motocicletas foi identificado como o fator com maior correlação positiva com o número de vítimas.
-
-### Entrega 2: Limpeza, Normalização e Encoding
-Preparação geométrica dos atributos e validação inicial do modelo kNN (k=5).
-* **Tratamento de Dados:** Remoção de colunas irrelevantes, imputação de nulos categóricos com a string `"DESCONHECIDO"` e aplicação de *clipping* via IQR nas variáveis de contagem.
-* **Preservação de Dinâmicas:** Variáveis de geolocalização (latitude/longitude) e temporais não passaram por remoção de outliers para não apagar ocorrências reais da malha urbana (ex: madrugada ou bairros distantes).
-* **Resultados & Ilusão da Acurácia:** O modelo atingiu uma acurácia global alta (~91%), mas um **F1-Score Macro mediano (~0.49)**. A análise revelou que o kNN negligencia a classe minoritária devido ao desbalanceamento. As melhores combinações envolveram **Quantile Transformer (Normal)** e **Effect Encoding**.
-
-### Entrega 3: Seleção de Features e Redução de Dimensionalidade
-* Aplicação de técnicas de seleção de atributos para remover ruídos e avaliar o impacto direto no desempenho do kNN.
-* Testes com redução de dimensionalidade utilizando abordagens como PCA para contornar a "maldição da dimensionalidade" gerada pela alta cardinalidade de atributos como bairros.
-
-### Entrega 4: Balanceamento de Dados
-* Foco total na correção do desbalanceamento extremo evidenciado na Entrega 2.
-* Implementação e comparação de estratégias de oversampling (ex: SMOTE) e undersampling para forçar o kNN a identificar corretamente as classes mais raras (especialmente acidentes fatais), buscando elevar o F1-Score Macro.
-
-### Entrega Final: Pipeline Completo e Avaliação de Combinações
-* Consolidação de todas as etapas anteriores em uma arquitetura de pipeline unificada.
-* Testes sistemáticos de múltiplas combinações de pré-processamento avaliados via **validação cruzada** para garantir a estabilidade e robustez científica dos resultados do kNN.
+## About the Dataset
+* **Source:** Recife City Hall Open Data Portal (official 2024 records from CTTU).
+* **Initial Volume:** 5,315 observations and 37 features.
+* **Target Variable:** `natureza`, indicating the severity of the accident across the following classes:
+  * **NO VICTIMS** (Highly predominant class)
+  * **WITH VICTIMS**
+  * **FATALITY** (Extremely rare class)
 
 ---
 
-## Tecnologias Utilizadas
+## Project Deliverables
+
+### Deliverable 1: Exploratory Data Analysis and Diagnosis (EDA)
+Focus on understanding the raw data and assessing its initial quality.
+
+* **Data Quality Assessment:** Identification of 12 entirely null columns (such as speed limits), numerical formatting issues (Brazilian decimal comma notation), and data entry errors (future dates).
+* **Key Insights:** Identification of extreme class imbalance and strong right-skewness in count-based features (victims, motorcycles). Motorcycle involvement was identified as the feature with the strongest positive correlation with the number of victims.
+
+### Deliverable 2: Data Cleaning, Normalization, and Encoding
+Feature preparation and initial validation of the kNN model (k=5).
+
+* **Data Preprocessing:** Removal of irrelevant columns, imputation of missing categorical values with the string `"UNKNOWN"`, and application of IQR-based clipping to count variables.
+* **Preserving Data Patterns:** Geographic (latitude/longitude) and temporal features were not subjected to outlier removal to avoid discarding genuine occurrences within the urban area (e.g., accidents during late-night hours or in distant neighborhoods).
+* **Results and the Accuracy Illusion:** The model achieved high overall accuracy (~91%), but a moderate Macro F1-Score (~0.49). The analysis revealed that kNN largely overlooks minority classes due to the severe class imbalance. The best-performing combinations included **Quantile Transformer (Normal)** and **Effect Encoding**.
+
+### Deliverable 3: Feature Selection and Dimensionality Reduction
+
+* Application of feature selection techniques to remove noise and assess their direct impact on kNN performance.
+* Experiments with dimensionality reduction techniques, including PCA, to address the "curse of dimensionality" caused by high-cardinality features such as neighborhoods.
+
+### Deliverable 4: Data Balancing
+
+* Focus on addressing the extreme class imbalance identified in Deliverable 2.
+* Implementation and comparison of oversampling strategies (e.g., SMOTE) and undersampling techniques to improve kNN's ability to identify minority classes, particularly fatal accidents, aiming to increase the Macro F1-Score.
+
+### Final Deliverable: Complete Pipeline and Combination Evaluation
+
+* Integration of all previous stages into a unified pipeline architecture.
+* Systematic evaluation of multiple preprocessing combinations through **cross-validation** to ensure the stability and scientific robustness of the kNN results.
+
+---
+
+## Technologies Used
+
 * Python 3
-* Pandas & NumPy (Manipulação de dados)
-* Scikit-Learn (Pipelines, Transformações e kNN)
+* Pandas & NumPy (Data Manipulation)
+* Scikit-Learn (Pipelines, Transformations, and kNN)
 * Category Encoders (Effect / Sum Encoding)
-* Matplotlib & Seaborn (Visualização de dados)
-
----
+* Matplotlib & Seaborn (Data Visualization)
